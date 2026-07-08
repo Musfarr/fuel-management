@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useFarm } from '../../context/FarmContext'
-import { fetchFuelTransactions } from '../../lib/supabaseQueries'
-import { getFuelSites, getPendingTransactions } from '../../lib/dataAccess'
+import { useConnectivity } from '../../context/ConnectivityContext'
+import { getFuelSites, getPendingTransactions, getFuelTransactions } from '../../lib/dataAccess'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { StatCard } from '../../components/ui/StatCard'
 import { DirectionBadge } from '../../components/ui/Badge'
@@ -15,6 +15,7 @@ import { ROLES } from '../../lib/constants'
 export default function DashboardPage() {
   const { profile, role } = useAuth()
   const { activeFarmId } = useFarm()
+  const { isOnline } = useConnectivity()
   const navigate = useNavigate()
   const [transactions, setTransactions] = useState([])
   const [sites, setSites] = useState([])
@@ -43,7 +44,8 @@ export default function DashboardPage() {
       }
 
       try {
-        const { data: txns } = await fetchFuelTransactions({ farmId: farmFilter, limit: 10 })
+        // Gateway: online -> Supabase (+cache); offline -> cached rows.
+        const { data: txns } = await getFuelTransactions({ farmId: farmFilter, limit: 10 })
         setTransactions([...pending, ...(txns || [])])
       } catch (err) {
         if (pending.length > 0) setTransactions(pending)
@@ -59,10 +61,10 @@ export default function DashboardPage() {
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0]
 
   const monthTxns = transactions.filter((t) => t.date >= monthStart)
-  const fuelOut = monthTxns.filter((t) => t.direction === 'out').reduce((sum, t) => sum + Number(t.total || 0), 0)
-  const fuelIn = monthTxns.filter((t) => t.direction === 'in').reduce((sum, t) => sum + Number(t.fuel_in || 0), 0)
+  const fuelOut = monthTxns.filter((t) => getDirection(t) === 'out').reduce((sum, t) => sum + Number(t.total || 0), 0)
+  const fuelIn = monthTxns.filter((t) => getDirection(t) === 'in').reduce((sum, t) => sum + Number(t.fuel_in || 0), 0)
 
-  if (loading) return <Spinner className="py-5" />
+  if (loading && isOnline) return <Spinner className="py-5" />
   if (error) return <ErrorState message={error} />
 
   return (

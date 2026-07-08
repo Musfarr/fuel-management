@@ -13,7 +13,7 @@ import { useConnectivity } from '../../context/ConnectivityContext'
 export default function FuelFormPage() {
   const { user, profile, role } = useAuth()
   const { activeFarmId } = useFarm()
-  const { refreshPendingCount } = useConnectivity()
+  const { refreshPendingCount, isOnline } = useConnectivity()
   const toast = useToast()
   const navigate = useNavigate()
 
@@ -81,9 +81,14 @@ export default function FuelFormPage() {
 
     setSaving(true)
     try {
+      if (!form.fuel_site_id) {
+        toast.error('Please select a fuel site')
+        setSaving(false)
+        return
+      }
       const payload = {
         farm_id: farmId,
-        fuel_site_id: form.fuel_site_id || null,
+        fuel_site_id: form.fuel_site_id,
         vehicle_id: form.vehicle_id || null,
         contractor_id: form.contractor_id || null,
         date: form.date,
@@ -135,7 +140,7 @@ export default function FuelFormPage() {
     }
   }
 
-  if (loading) return <Spinner className="py-5" />
+  if (loading && isOnline) return <Spinner className="py-5" />
 
   return (
     <div>

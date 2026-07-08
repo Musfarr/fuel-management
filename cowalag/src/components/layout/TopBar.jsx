@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useFarm } from '../../context/FarmContext'
 import { useConnectivity } from '../../context/ConnectivityContext'
+import { usePwaInstall } from '../../hooks/usePwaInstall'
 import { Icon } from '../ui/Icon'
 import { ROLE_LABELS } from '../../lib/constants'
 
@@ -9,6 +10,7 @@ export function TopBar() {
   const { profile, signOut } = useAuth()
   const { isMultiFarm, activeFarmId, switchFarm, farms } = useFarm()
   const { isOnline, pendingCount } = useConnectivity()
+  const { canInstall, promptInstall } = usePwaInstall()
   const navigate = useNavigate()
 
   const handleSignOut = async () => {
@@ -52,6 +54,14 @@ export function TopBar() {
       </div>
 
       <div className="d-flex align-items-center gap-2">
+        {canInstall && (
+          <button className="btn btn-sm btn-outline-primary d-flex align-items-center gap-1" onClick={promptInstall} title="Install app to your device">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            <span className="d-none d-sm-inline">Install</span>
+          </button>
+        )}
         <div className="d-flex align-items-center gap-1 small">
           {isOnline ? (
             <span className="text-success d-flex align-items-center gap-1">

@@ -17,6 +17,30 @@ db.version(1).stores({
   farms: 'id',
 })
 
+// v2: cache of already-synced fuel transactions so History/Dashboard render
+// instantly offline (no spinner, no error screen).
+db.version(2).stores({
+  pendingTransactions: '++localId, farm_id, offline_created_at',
+  fuelSites: 'id, farm_id',
+  vehicles: 'id, farm_id',
+  activityCodes: 'id, farm_id',
+  contractors: 'id, farm_id',
+  farms: 'id',
+  transactions: 'id, farm_id, date, signed_by_user_id',
+})
+
+// v3: add retry_count + last_error to pending transactions so the sync engine
+// can skip permanently failed items instead of looping forever.
+db.version(3).stores({
+  pendingTransactions: '++localId, farm_id, offline_created_at',
+  fuelSites: 'id, farm_id',
+  vehicles: 'id, farm_id',
+  activityCodes: 'id, farm_id',
+  contractors: 'id, farm_id',
+  farms: 'id',
+  transactions: 'id, farm_id, date, signed_by_user_id',
+})
+
 export async function cacheCollection(table, rows) {
   if (!Array.isArray(rows)) return
   await db.table(table).bulkPut(rows)

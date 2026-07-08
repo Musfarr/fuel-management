@@ -2,8 +2,8 @@ import { useEffect, useState, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useFarm } from '../../context/FarmContext'
-import { fetchFuelTransactions } from '../../lib/supabaseQueries'
-import { getFuelSites, getVehicles, getPendingTransactions } from '../../lib/dataAccess'
+import { useConnectivity } from '../../context/ConnectivityContext'
+import { getFuelSites, getVehicles, getPendingTransactions, getFuelTransactions } from '../../lib/dataAccess'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { DirectionBadge, SyncBadge } from '../../components/ui/Badge'
 import { Spinner } from '../../components/ui/Spinner'
@@ -14,6 +14,7 @@ import { ROLES, DIRECTION } from '../../lib/constants'
 export default function FuelListPage() {
   const { profile, role, user } = useAuth()
   const { activeFarmId } = useFarm()
+  const { isOnline } = useConnectivity()
   const navigate = useNavigate()
 
   const [transactions, setTransactions] = useState([])
@@ -74,15 +75,13 @@ export default function FuelListPage() {
       if (filters.startDate) params.startDate = filters.startDate
       if (filters.endDate) params.endDate = filters.endDate
 
-      const { data } = await fetchFuelTransactions(params)
+      // Gateway: online -> Supabase (+cache); offline -> cached rows. Never throws for network.
+      const { data } = await getFuelTransactions(params)
       setTransactions([...pending, ...(data || [])])
     } catch (err) {
-      // Offline: still show pending entries instead of an error screen.
-      if (pending.length > 0) {
-        setTransactions(pending)
-      } else {
-        setError(err.message)
-      }
+      // Only reached on unexpected local errors — still show pending entries.
+      if (pending.length > 0) setTransactions(pending)
+      else setError(err.message)
     } finally {
       setLoading(false)
     }
@@ -175,7 +174,7 @@ export default function FuelListPage() {
         </div>
       </div>
 
-      {loading ? (
+      {loading && isOnline ? (
         <Spinner className="py-5" />
       ) : error ? (
         <ErrorState message={error} onRetry={load} />

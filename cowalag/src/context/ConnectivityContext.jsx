@@ -17,10 +17,17 @@ export function ConnectivityProvider({ children }) {
   }, [])
 
   const runSync = useCallback(async () => {
-    if (!navigator.onLine) return { synced: 0, failed: 0 }
-    const result = await syncPending()
-    await refreshPendingCount()
-    return result
+    if (!navigator.onLine) return { synced: 0, failed: 0, skipped: 0 }
+    try {
+      const result = await syncPending()
+      await refreshPendingCount()
+      return result
+    } catch {
+      // Sync engine should never throw, but guard anyway so the interval
+      // doesn't die silently.
+      await refreshPendingCount()
+      return { synced: 0, failed: 0, skipped: 0 }
+    }
   }, [refreshPendingCount])
 
   useEffect(() => {
