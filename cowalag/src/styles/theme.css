@@ -1,0 +1,420 @@
+/* ===== Cowal Agriculture Brand Theme ===== */
+/* Bootstrap 5 variable overrides + Cowal design tokens */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Cowal brand tokens */
+  --cowal-green: #6DA544;
+  --cowal-green-dark: #4E7D30;
+  --cowal-green-light: #E8F3DE;
+  --cowal-gold: #C9A24B;
+  --cowal-gold-dark: #A88438;
+  --cowal-gold-light: #F7EFDB;
+  --cowal-black: #141414;
+  --cowal-charcoal: #20232A;
+  --cowal-bg: #F6F7F4;
+  --cowal-surface: #FFFFFF;
+  --cowal-border: #E3E5DF;
+  --cowal-text: #23261F;
+  --cowal-muted: #6B6F63;
+  --cowal-danger: #C0392B;
+  --cowal-warn: #E08E0B;
+  --cowal-info: #2D7DA4;
+
+  /* Bootstrap overrides */
+  --bs-primary: #6DA544;
+  --bs-primary-rgb: 109, 165, 68;
+  --bs-secondary: #C9A24B;
+  --bs-secondary-rgb: 201, 162, 75;
+  --bs-body-bg: #F6F7F4;
+  --bs-body-color: #23261F;
+  --bs-border-color: #E3E5DF;
+  --bs-font-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-link-color: #6DA544;
+  --bs-link-hover-color: #4E7D30;
+  --bs-heading-color: #23261F;
+  --bs-danger: #C0392B;
+  --bs-danger-rgb: 192, 57, 43;
+  --bs-warning: #E08E0B;
+  --bs-warning-rgb: 224, 142, 11;
+  --bs-info: #2D7DA4;
+  --bs-info-rgb: 45, 125, 164;
+}
+
+/* Base */
+body {
+  font-family: var(--bs-font-sans-serif);
+  background-color: var(--cowal-bg);
+  color: var(--cowal-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--cowal-text);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+/* Tabular numbers for data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bootstrap button overrides */
+.btn-primary {
+  --bs-btn-bg: var(--cowal-green);
+  --bs-btn-border-color: var(--cowal-green);
+  --bs-btn-hover-bg: var(--cowal-green-dark);
+  --bs-btn-hover-border-color: var(--cowal-green-dark);
+  --bs-btn-active-bg: var(--cowal-green-dark);
+  --bs-btn-active-border-color: var(--cowal-green-dark);
+  --bs-btn-disabled-bg: var(--cowal-green);
+  --bs-btn-disabled-border-color: var(--cowal-green);
+  font-weight: 500;
+}
+
+.btn-secondary {
+  --bs-btn-bg: var(--cowal-gold);
+  --bs-btn-border-color: var(--cowal-gold);
+  --bs-btn-hover-bg: var(--cowal-gold-dark);
+  --bs-btn-hover-border-color: var(--cowal-gold-dark);
+  --bs-btn-active-bg: var(--cowal-gold-dark);
+  --bs-btn-active-border-color: var(--cowal-gold-dark);
+  --bs-btn-disabled-bg: var(--cowal-gold);
+  --bs-btn-disabled-border-color: var(--cowal-gold);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cowal-green);
+  --bs-btn-border-color: var(--cowal-green);
+  --bs-btn-hover-bg: var(--cowal-green);
+  --bs-btn-hover-border-color: var(--cowal-green);
+  --bs-btn-active-bg: var(--cowal-green);
+  --bs-btn-active-border-color: var(--cowal-green);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--cowal-danger);
+  --bs-btn-border-color: var(--cowal-danger);
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cowal-green);
+  box-shadow: 0 0 0 0.2rem rgba(109, 165, 68, 0.25);
+}
+
+.form-control-lg,
+.form-select-lg {
+  min-height: 48px;
+}
+
+/* Cards */
+.card {
+  border-color: var(--cowal-border);
+  background-color: var(--cowal-surface);
+}
+
+.card-header {
+  background-color: var(--cowal-surface);
+  border-bottom-color: var(--cowal-border);
+  font-weight: 600;
+}
+
+/* Tables */
+.table {
+  --bs-table-bg: var(--cowal-surface);
+  color: var(--cowal-text);
+}
+
+.table thead th {
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cowal-muted);
+  border-bottom: 2px solid var(--cowal-border);
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-hover-bg: var(--cowal-green-light);
+}
+
+/* Badges */
+.badge.bg-primary { background-color: var(--cowal-green) !important; }
+.badge.bg-secondary { background-color: var(--cowal-gold) !important; }
+.badge.bg-warning { background-color: var(--cowal-warn) !important; color: #1a1a1a !important; }
+
+/* Sidebar */
+.app-sidebar {
+  background-color: var(--cowal-black);
+  color: #adb5bd;
+  min-height: 100vh;
+}
+
+.app-sidebar .nav-link {
+  color: #adb5bd;
+  border-radius: 8px;
+  padding: 0.625rem 1rem;
+  margin: 2px 12px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.app-sidebar .nav-link:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.app-sidebar .nav-link.active {
+  color: #fff;
+  background-color: var(--cowal-green);
+}
+
+.app-sidebar .nav-link .nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.app-sidebar .sidebar-brand {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-sidebar .sidebar-brand img {
+  height: 40px;
+}
+
+/* Top bar */
+.app-topbar {
+  background-color: var(--cowal-surface);
+  border-bottom: 1px solid var(--cowal-border);
+  height: 60px;
+}
+
+/* Content area */
+.app-main {
+  margin-left: 0;
+}
+
+@media (min-width: 993px) {
+  .app-main {
+    margin-left: 240px;
+  }
+}
+
+.app-content {
+  padding: 1.5rem;
+  min-height: calc(100vh - 60px);
+}
+
+@media (max-width: 992px) {
+  .app-content {
+    padding: 1rem;
+  }
+}
+
+/* Direction badges */
+.badge-fuel-in {
+  background-color: var(--cowal-gold-light);
+  color: var(--cowal-gold-dark);
+  border: 1px solid var(--cowal-gold);
+  font-weight: 600;
+}
+
+.badge-fuel-out {
+  background-color: var(--cowal-green-light);
+  color: var(--cowal-green-dark);
+  border: 1px solid var(--cowal-green);
+  font-weight: 600;
+}
+
+/* Sync status */
+.badge-sync-pending {
+  background-color: rgba(224, 142, 11, 0.15);
+  color: var(--cowal-warn);
+  font-weight: 600;
+}
+
+.badge-synced {
+  background-color: var(--cowal-green-light);
+  color: var(--cowal-green-dark);
+  font-weight: 600;
+}
+
+.badge-sync-error {
+  background-color: rgba(192, 57, 43, 0.15);
+  color: var(--cowal-danger);
+  font-weight: 600;
+}
+
+/* Stat cards */
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card .stat-label {
+  color: var(--cowal-muted);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+/* Login page */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+}
+
+.login-brand-side {
+  background-color: var(--cowal-black);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  flex: 1;
+}
+
+.login-brand-side img {
+  max-width: 200px;
+  margin-bottom: 2rem;
+}
+
+.login-form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--cowal-bg);
+}
+
+.login-form-side .login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (max-width: 768px) {
+  .login-brand-side {
+    display: none;
+  }
+}
+
+/* Offline banner */
+.offline-banner {
+  background-color: var(--cowal-warn);
+  color: #fff;
+  text-align: center;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Mobile bottom nav */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--cowal-black);
+  z-index: 1030;
+  padding: 0.25rem 0;
+}
+
+.bottom-nav .nav-item-mobile {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  color: #adb5bd;
+  text-decoration: none;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.bottom-nav .nav-item-mobile.active {
+  color: var(--cowal-green);
+}
+
+.bottom-nav .nav-item-mobile svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  margin: 0 auto 2px;
+}
+
+@media (max-width: 992px) {
+  .bottom-nav {
+    display: flex;
+  }
+  .app-sidebar {
+    display: none;
+  }
+  .app-content {
+    padding-bottom: 4rem;
+  }
+}
+
+/* Page header */
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.25rem;
+}
+
+.page-header .breadcrumb {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--cowal-muted);
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+/* Clickable rows */
+.clickable-row {
+  cursor: pointer;
+}
+
+/* Large tap targets for field use */
+.btn-lg {
+  min-height: 48px;
+  font-size: 1rem;
+}
